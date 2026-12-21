@@ -27,8 +27,9 @@ Uso:
     python3 backup_celular_samsung.py --organizar --dry-run   # mostra a arrumação do DCIM em AAAA-MM
     python3 backup_celular_samsung.py --sem-por-mes    # copia o DCIM plano, espelho fiel do celular
 
-Cada pasta do DCIM (Camera, Screenshots, WhatsApp, Facebook...) e do Pictures (e o que
-está solto no próprio Pictures) cai no destino separada por mês: DCIM/<pasta>/AAAA-MM/arquivo. O mês vem do nome (20240602_142159.jpg,
+Cada pasta do DCIM (Camera, Screenshots, WhatsApp, Facebook...), do Pictures e do Movies
+(e o que está solto no próprio Pictures/Movies) cai no destino separada por mês:
+DCIM/<pasta>/AAAA-MM/arquivo. O mês vem do nome (20240602_142159.jpg,
 Screenshot_20240602_..., FB_IMG_<instante unix>.jpg) e, sem data no nome, da data de
 modificação. O manifesto grava o caminho organizado, então retomada e
 --conferir continuam valendo. --organizar arruma o que já está no disco do jeito antigo.
@@ -229,7 +230,7 @@ MAX_NAME_BYTES = 250             # ext4 limita nome de arquivo a 255 bytes
 # Pastas do celular cujos arquivos (os que estão direto nelas, não em subpasta) vão
 # para <pasta>/AAAA-MM/ no destino. "X/*" vale para cada subpasta direta de X: pasta
 # nova que um app criar no DCIM já entra organizada. --sem-por-mes esvazia isto.
-POR_MES: tuple[str, ...] = ("DCIM/*", "Pictures", "Pictures/*")
+POR_MES: tuple[str, ...] = ("DCIM/*", "Pictures", "Pictures/*", "Movies", "Movies/*")
 # Data no começo do nome ou logo após "_"/"-": 20240602_142159.jpg, lv_0_20250113120411.mp4,
 # Screenshot_20240602_..., VID-20260606-WA0089.mp4, VideoCapture_20240602-...
 # Ancorado assim para não pescar "2024..." no meio de um nome-hash hexadecimal.
@@ -1807,9 +1808,9 @@ def main() -> int:
     ap.add_argument("--sem-renomear", action="store_true", dest="sem_renomear",
                     help="não acrescentar a extensão real em arquivo de cache com nome opaco")
     ap.add_argument("--sem-por-mes", action="store_true", dest="sem_por_mes",
-                    help="não separar DCIM e Pictures em AAAA-MM: destino espelha o celular")
+                    help="não separar DCIM, Pictures e Movies em AAAA-MM: destino espelha o celular")
     ap.add_argument("--organizar", action="store_true",
-                    help="só arruma o destino: DCIM e Pictures já copiados vão para AAAA-MM e o "
+                    help="só arruma o destino: DCIM, Pictures e Movies já copiados vão para AAAA-MM e o "
                          "manifesto é corrigido (não toca no celular; use com --dry-run antes)")
     ap.add_argument("--no-gio", action="store_true",
                     help="não usar o gvfs nativo; ler tudo pelo ponto de montagem (mais lento)")
